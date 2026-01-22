@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque | AutoPeças Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background-color: #0f172a;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge-estoque {
+            background: #f59e0b;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #334155;
+        }
+
+        /* Tabela de Inventário */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            background: #f8fafc;
+            padding: 1rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .alerta-baixo {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.75rem;
+        }
+
+        /* Formulário de Pedido de Compra */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .btn-enviar-gerente {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .btn-enviar-gerente:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Histórico de Pedidos */
+        .status-pendente { color: #f59e0b; font-weight: bold; }
+        .status-aprovado { color: #10b981; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>AutoPeças Pro</h1>
+        <div>
+            <span class="badge-estoque">PATENTE: ESTOQUE</span>
+            <span style="margin-left: 15px;">Usuário: Paulo</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="grid">
+            
+            <div class="main-content">
+                <section class="card">
+                    <h2>📦 Monitoramento de Peças</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Peça</th>
+                                <th>Qtd Atual</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Filtro de Óleo</td>
+                                <td>5</td>
+                                <td><span class="alerta-baixo">Estoque Mínimo!</span></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Pastilha de Freio</td>
+                                <td>40</td>
+                                <td><span style="color: #10b981;">Normal</span></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Bateria 60Ah</td>
+                                <td>12</td>
+                                <td><span style="color: #10b981;">Normal</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="card">
+                    <h2>⏳ Aguardando Aprovação do Gerente</h2>
+                    <table style="font-size: 0.85rem;">
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Fornecedor</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#001</td>
+                                <td>Auto Peças Brasil</td>
+                                <td>20/01/2026</td>
+                                <td class="status-pendente">PENDENTE</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+
+            <aside class="sidebar">
+                <section class="card">
+                    <h2>📝 Novo Pedido de Compra</h2>
+                    <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 1rem;">
+                        Selecione as peças para reposição e envie para aprovação da gerência.
+                    </p>
+                    <form id="formPedido">
+                        <div class="form-group">
+                            <label>Fornecedor</label>
+                            <select id="fornecedor">
+                                <option>Auto Peças Brasil</option>
+                                <option>Distribuidora Motor Forte</option>
+                                <option>Peças Premium</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Produto</label>
+                            <select id="produto">
+                                <option>Filtro de Óleo</option>
+                                <option>Pastilha de Freio</option>
+                                <option>Bateria 60Ah</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantidade Encomendada</label>
+                            <input type="number" min="1" value="50">
+                        </div>
+                        <div class="form-group">
+                            <label>Observação para o Gerente</label>
+                            <input type="text" placeholder="Ex: Reposição urgente">
+                        </div>
+                        <button type="submit" class="btn-enviar-gerente">Enviar para Gerente</button>
+                    </form>
+                </section>
+            </aside>
+
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('formPedido').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fornecedor = document.getElementById('fornecedor').value;
+            const produto = document.getElementById('produto').value;
+            
+            alert(`Sucesso! O pedido de ${produto} com o fornecedor ${fornecedor} foi enviado para o Gerente aprovar.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>

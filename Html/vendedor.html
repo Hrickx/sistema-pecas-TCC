@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Vendedor | AutoPeças Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS INTEGRADO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Navbar seguindo a patente do usuário  */
+        .navbar {
+            background-color: #1e293b;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .user-badge {
+            background: #334155;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Formulário de Vendas [cite: 23, 24] */
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #475569;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .total-box {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-box span {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .total-box strong {
+            font-size: 1.5rem;
+            color: #059669;
+        }
+
+        .btn-finalizar {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-finalizar:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Tabela de Histórico [cite: 27, 28] */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th {
+            text-align: left;
+            background: #f8fafc;
+            padding: 1rem;
+            font-size: 0.875rem;
+            color: #64748b;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .badge-status {
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>AutoPeças Pro</h1>
+        <div class="user-info">
+            <span class="user-badge">Patente: <strong>Vendedor</strong></span>
+            <span style="margin-left: 15px;">Usuário: João</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="card">
+            <h2>🛒 Registrar Nova Venda</h2>
+            <form id="vendaForm">
+                <div class="grid-form">
+                    <div class="form-group">
+                        <label for="id_peca">ID da Peça </label>
+                        <input type="number" id="id_peca" placeholder="Ex: 102" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantidade">Quantidade [cite: 26]</label>
+                        <input type="number" id="quantidade" value="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="preco">Preço Unitário (R$)</label>
+                        <input type="number" id="preco" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="desconto">Desconto (%) - Máx 15% </label>
+                        <input type="number" id="desconto" value="0" min="0" max="15">
+                    </div>
+                </div>
+
+                <div class="total-box">
+                    <span>Valor Final Calculado: <strong id="valorFinal">R$ 0,00</strong></span>
+                    <button type="submit" class="btn-finalizar">Finalizar Venda</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>📜 Histórico de Vendas (Itens Vendidos)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Venda</th>
+                        <th>Peça</th>
+                        <th>Qtd</th>
+                        <th>Preço Unit.</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="historicoVendas">
+                    <tr>
+                        <td>102</td>
+                        <td>Peça #5</td>
+                        <td>2</td>
+                        <td>R$ 120,00</td>
+                        <td>R$ 240,00</td>
+                        <td><span class="badge-status">Finalizada</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        /* JS INTEGRADO */
+        const form = document.getElementById('vendaForm');
+        const inputQtd = document.getElementById('quantidade');
+        const inputPreco = document.getElementById('preco');
+        const inputDesc = document.getElementById('desconto');
+        const displayTotal = document.getElementById('valorFinal');
+
+        function atualizarCalculo() {
+            const qtd = parseFloat(inputQtd.value) || 0;
+            const preco = parseFloat(inputPreco.value) || 0;
+            let desc = parseFloat(inputDesc.value) || 0;
+
+            // Regra de Negócio: Percentual_desconto_max [cite: 5, 24]
+            if (desc > 15) {
+                alert("Alerta: O desconto para vendedores não pode ultrapassar 15%!");
+                inputDesc.value = 15;
+                desc = 15;
+            }
+
+            const subtotal = qtd * preco;
+            const total = subtotal - (subtotal * (desc / 100));
+
+            displayTotal.innerText = `R$ ${total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+        }
+
+        // Eventos para calcular em tempo real enquanto o vendedor digita 
+        [inputQtd, inputPreco, inputDesc].forEach(input => {
+            input.addEventListener('input', atualizarCalculo);
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Venda registrada com sucesso no sistema!");
+            form.reset();
+            displayTotal.innerText = "R$ 0,00";
+        });
+    </script>
+</body>
+</html>

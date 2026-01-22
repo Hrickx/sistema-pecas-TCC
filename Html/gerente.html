@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Gerencial | AutoPeças Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background-color: #7c3aed; /* Cor roxa para destacar a patente de Gerente */
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .badge-gerente {
+            background: #ffffff33;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 1px solid white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e293b;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            background: #f8fafc;
+            padding: 0.8rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+        }
+
+        /* Botões de Decisão (Conforme Fluxograma) */
+        .btn-aprovar {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-rejeitar {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.7rem;
+        }
+
+        .finalizada { background: #dcfce7; color: #166534; }
+        .pendente { background: #fef3c7; color: #92400e; }
+
+        .form-rejeicao {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .form-rejeicao input {
+            width: 70%;
+            padding: 5px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>AutoPeças Pro</h1>
+        <div>
+            <span class="badge-gerente">PATENTE: GERENTE</span>
+            <span style="margin-left: 15px;">Usuário: Ricardo</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        
+        <section class="card" style="margin-bottom: 2rem;">
+            <h2>⚖️ Pedidos Aguardando Decisão</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Solicitante</th>
+                        <th>Fornecedor</th>
+                        <th>Data</th>
+                        <th>Observação Estoque</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaPedidos">
+                    <tr id="pedido1">
+                        <td>Paulo Estoque</td>
+                        <td>Auto Peças Brasil</td>
+                        <td>2025-01-10</td>
+                        <td>Reposição de filtros</td>
+                        <td>
+                            <button class="btn-aprovar" onclick="decidir('aprovar', 1)">Aprovar</button>
+                            <button class="btn-rejeitar" onclick="mostrarRejeicao(1)">Rejeitar</button>
+                            <div id="rejeicao1" class="form-rejeicao">
+                                <input type="text" id="justificativa1" placeholder="Justificativa...">
+                                <button onclick="decidir('rejeitar', 1)">Enviar</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="dashboard-grid">
+            
+            <section class="card">
+                <h2>💰 Histórico Geral de Vendas</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Vendedor</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>102</td>
+                            <td>Carlos Vendas</td>
+                            <td>R$ 285,00</td>
+                            <td><span class="status-badge finalizada">FINALIZADA</span></td>
+                        </tr>
+                        <tr>
+                            <td>103</td>
+                            <td>Ana Vendas</td>
+                            <td>R$ 420,00</td>
+                            <td><span class="status-badge finalizada">FINALIZADA</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="card">
+                <h2>📂 Log de Aprovações/Rejeições</h2>
+                <table style="font-size: 0.8rem;">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Pedido</th>
+                            <th>Decisão</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logDecisoes">
+                        <tr>
+                            <td>2025-01-13</td>
+                            <td>#002</td>
+                            <td style="color: #10b981; font-weight: bold;">APROVADO</td>
+                        </tr>
+                        <tr>
+                            <td>2025-01-16</td>
+                            <td>#003</td>
+                            <td style="color: #ef4444; font-weight: bold;">REJEITADO</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        function mostrarRejeicao(id) {
+            document.getElementById('rejeicao' + id).style.display = 'block';
+        }
+
+        function decidir(tipo, id) {
+            const linha = document.getElementById('pedido' + id);
+            const log = document.getElementById('logDecisoes');
+            const dataHoje = new Date().toISOString().split('T')[0];
+
+            if (tipo === 'aprovar') {
+                alert("Pedido aprovado! O fornecedor será notificado.");
+            } else {
+                const just = document.getElementById('justificativa' + id).value;
+                if (!just) {
+                    alert("O Gerente deve justificar a rejeição!"); // Conforme seu fluxograma
+                    return;
+                }
+                alert("Pedido rejeitado. Justificativa enviada ao estoque: " + just);
+            }
+
+            // Remove da lista de pendentes e adiciona no log (Simulação de DB)
+            linha.remove();
+            const novaLinha = `<tr>
+                <td>${dataHoje}</td>
+                <td>#00${id}</td>
+                <td style="color: ${tipo === 'aprovar' ? '#10b981' : '#ef4444'}; font-weight: bold;">
+                    ${tipo.toUpperCase()}D O
+                </td>
+            </tr>`;
+            log.innerHTML = novaLinha + log.innerHTML;
+        }
+    </script>
+</body>
+</html>
